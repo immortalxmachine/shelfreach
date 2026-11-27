@@ -1,0 +1,31 @@
+# docker compose up --build   ->  Postgres on localhost:5470, Streamlit on http://localhost:8570
+name: shelfreach
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shelfreach}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-shelfreach}
+    ports:
+      - "5470:5432"
+    volumes:
+      - shelfreach_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-shelfreach}"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-shelfreach}:${POSTGRES_PASSWORD:-change_me}@db:5432/${POSTGRES_DB:-shelfreach}
+    ports:
+      - "8570:8501"
+
+volumes:
+  shelfreach_pg:
