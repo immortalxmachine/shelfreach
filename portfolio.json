@@ -1,0 +1,28 @@
+{
+  "name": "ShelfReach",
+  "tagline": "FMCG retail-distribution analytics: config-driven account setup, distribution KPIs and OR-Tools beat-route optimisation",
+  "repo": "https://github.com/immortalxmachine/shelfreach",
+  "role_fit": "Customer Success Intern - B2B SaaS for retail sales & distribution (account configuration, data setup, standard reporting, adoption monitoring, issue escalation)",
+  "stack": ["Python 3.11", "pandas", "SQL (PostgreSQL + SQLite)", "SQLAlchemy", "Google OR-Tools", "Streamlit", "folium", "Power BI (DAX spec)", "pytest", "ruff", "Docker", "GitHub Actions", "Playwright"],
+  "highlights": [
+    "YAML account setup validated end-to-end: every outlet on a beat, every beat with a rep, no orphan SKUs",
+    "87,523 real sales lines loaded to a star schema; 8,941 quarantined with reasons",
+    "Outlet coverage 80.0%, strike rate 13.0%, beat compliance 82.2%, lines per call 24.3",
+    "OR-Tools cut weekly beat distance 43.9% (2,352 -> 1,319 km) vs as-listed order"
+  ],
+  "data": {
+    "real": "UCI Online Retail II (CC BY 4.0) - secondary sales lines",
+    "synthetic": "territories, distributors, outlet GPS, reps, beats, visit logs, primary shipments (seeded generator)"
+  },
+  "images": [
+    "docs/screenshots/demo.gif",
+    "docs/screenshots/01-territory.png",
+    "docs/screenshots/02-distributors.png",
+    "docs/screenshots/03-beat-compliance.png",
+    "docs/screenshots/04-route-map.png",
+    "docs/screenshots/05-sku-performance.png",
+    "docs/screenshots/06-pipeline-run.png",
+    "docs/screenshots/07-ci-passing.png"
+  ],
+  "pending": ["Power BI .pbix and screenshot (docs/screenshots/08-powerbi.png) - to be built by hand"]
+}
