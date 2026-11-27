@@ -1,0 +1,39 @@
+# Account-level settings: the first thing a Customer Success team fills in
+# when onboarding a brand onto an SFA/DMS platform.
+account:
+  brand: "ShelfReach Demo Brand"
+  currency: GBP
+  country: United Kingdom
+
+# Analysis window (full months only; the real data ends 2011-12-09).
+period:
+  start: "2011-03-01"
+  end: "2011-11-30"
+
+# Beats run Monday..Saturday (0 = Monday in Python's weekday()).
+working_days: [0, 1, 2, 3, 4, 5]
+
+# Stock codes that are not products (postage, fees, manual adjustments).
+# Sales lines with these codes are quarantined, never counted as SKU sales.
+non_product_codes: [POST, DOT, M, D, C2, CRUK, BANK CHARGES, AMAZONFEE, S, B, PADS, ADJUST]
+
+# SKU master is built from items with at least this many lines in the sample.
+# Rarer long-tail items are "not configured" and their lines get quarantined.
+sku_min_lines: 10
+
+# Category rules: first keyword found in the item description wins.
+# Order matters - put specific words before generic ones.
+category_rules:
+  - {category: Seasonal, keywords: [CHRISTMAS, XMAS, EASTER, HALLOWEEN, ADVENT]}
+  - {category: Bags & Storage, keywords: [BAG, BOX, TIN, BASKET, STORAGE, CASE]}
+  - {category: Kitchen & Dining, keywords: [MUG, CUP, PLATE, BOWL, JAR, CAKE, TEA, SPOON, BOTTLE, KITCHEN, LUNCH, NAPKIN]}
+  - {category: Home Fragrance & Light, keywords: [CANDLE, T-LIGHT, LIGHT, LANTERN, HOLDER, INCENSE]}
+  - {category: Stationery & Party, keywords: [CARD, PAPER, WRAP, PEN, PENCIL, NOTEBOOK, PARTY, BUNTING, STICKER, RIBBON]}
+  - {category: Home Decor, keywords: [SIGN, FRAME, CLOCK, MIRROR, CUSHION, HEART, DOORMAT, HANGING, DECORATION, ORNAMENT]}
+  - {category: Toys & Gifts, keywords: [TOY, GAME, DOLL, PLAYHOUSE, CHILDREN, GIFT, SET]}
+default_category: Other General Merchandise
+
+# Data-quality thresholds.
+dq:
+  max_unit_price: 1000      # anything above is treated as a data-entry error
+  max_quantity: 5000        # bulk outliers beyond this are quarantined
