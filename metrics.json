@@ -1,0 +1,78 @@
+{
+  "generated_at_utc": "2026-11-27T13:47:30Z",
+  "database": "sqlite",
+  "period": {
+    "start": "2011-03-01",
+    "end": "2011-11-30"
+  },
+  "data": {
+    "real_sales_source": "UCI Online Retail II (CC BY 4.0) - sample in data/sample/sales_sample.csv.gz",
+    "synthetic_parts": [
+      "territories",
+      "distributors",
+      "outlet names/GPS/channel",
+      "reps",
+      "beats",
+      "visit log",
+      "primary shipments"
+    ]
+  },
+  "setup": {
+    "territories": 4,
+    "distributors": 8,
+    "outlets_universe": 600,
+    "skus_in_master": 1823,
+    "reps": 10,
+    "beats": 60,
+    "config_errors": 0,
+    "config_warnings": 0
+  },
+  "data_quality": {
+    "rows_in": 87523,
+    "rows_loaded": 78582,
+    "rows_quarantined": 8941,
+    "quarantine_pct": 0.1022,
+    "quarantine_by_reason": {
+      "sku_not_in_master": 5067,
+      "cancellation_invoice": 2137,
+      "missing_customer_id": 897,
+      "duplicate_row": 773,
+      "non_product_code": 62,
+      "non_positive_price": 5
+    }
+  },
+  "kpis": {
+    "total_revenue_gbp": 1658164.17,
+    "invoices": 3772,
+    "billed_outlets": 480,
+    "outlet_coverage_period": 0.8,
+    "outlet_coverage_monthly_avg": 0.417,
+    "sales_per_billed_outlet_gbp": 3454.51,
+    "active_skus": 1823,
+    "planned_visits": 23602,
+    "actual_visits": 19395,
+    "productive_visits": 3068,
+    "beat_compliance": 0.8218,
+    "strike_rate": 0.13,
+    "visit_conversion": 0.1582,
+    "lines_per_call": 24.32,
+    "strike_rate_best_rep": 0.1482,
+    "strike_rate_worst_rep": 0.1138,
+    "median_sku_sell_through": 0.787,
+    "top_distributor": "Birmingham Distribution East",
+    "top_distributor_revenue_gbp": 318470.94
+  },
+  "routing": {
+    "beats_optimised": 60,
+    "beats_improved": 60,
+    "solver": "OR-Tools RoutingModel, PATH_CHEAPEST_ARC + GUIDED_LOCAL_SEARCH, 1.0s/beat",
+    "distance_type": "haversine straight-line km (depot -> outlets -> depot)",
+    "weekly_baseline_km": 2352.0,
+    "weekly_optimised_km": 1318.9,
+    "weekly_saving_km": 1033.0,
+    "saving_pct": 0.4392,
+    "period_saving_km": 40615.0,
+    "max_beat_saving_pct": 0.6148
+  },
+  "runtime_seconds": 68.7
+}
