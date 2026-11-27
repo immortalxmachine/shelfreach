@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Data: raw downloads and local databases are never committed
+data/raw/
+data/*.db
+outputs/
+
+# Screenshot/video scratch
+docs/screenshots/_video/

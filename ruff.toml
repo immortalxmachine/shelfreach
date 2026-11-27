@@ -1,0 +1,6 @@
+line-length = 120
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "W", "B"]
+ignore = ["B905"]  # zip() strict= is noise for equal-length inputs here
