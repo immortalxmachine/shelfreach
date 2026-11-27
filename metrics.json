@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-27T13:47:30Z",
+  "generated_at_utc": "2026-11-27T13:57:35Z",
   "database": "sqlite",
   "period": {
     "start": "2011-03-01",
@@ -74,5 +74,5 @@
     "period_saving_km": 40615.0,
     "max_beat_saving_pct": 0.6148
   },
-  "runtime_seconds": 68.7
+  "runtime_seconds": 68.4
 }
